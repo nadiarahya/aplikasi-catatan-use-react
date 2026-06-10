@@ -1,0 +1,241 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #eef2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.note-app {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.note-app__header {
+  margin-bottom: 24px;
+  padding: 28px;
+  border-radius: 24px;
+  color: white;
+  background: linear-gradient(135deg, #4338ca, #7c3aed);
+  box-shadow: 0 20px 45px rgba(67, 56, 202, 0.2);
+}
+
+.note-app__header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.note-app__header p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.note-app__body {
+  display: grid;
+  gap: 24px;
+}
+
+.note-input,
+.note-search,
+.notes-section {
+  padding: 24px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.note-input h2,
+.notes-section h2 {
+  margin: 0 0 18px;
+}
+
+.note-input__form {
+  display: grid;
+  gap: 10px;
+}
+
+.note-input__form label,
+.note-search label {
+  font-weight: 700;
+}
+
+.note-input__form input,
+.note-input__form textarea,
+.note-search input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 13px 14px;
+  outline: none;
+}
+
+.note-input__form input:focus,
+.note-input__form textarea:focus,
+.note-search input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.note-input__title__char-limit {
+  justify-self: end;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.note-input__feedback--error {
+  margin: 0;
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.note-input__form button {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: white;
+  background: #4f46e5;
+  font-weight: 800;
+}
+
+.note-search {
+  display: grid;
+  gap: 10px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 18px;
+}
+
+.notes-list__empty-message {
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 24px;
+  color: #64748b;
+  text-align: center;
+  font-weight: 700;
+}
+
+.notes-group {
+  display: grid;
+  gap: 12px;
+}
+
+.notes-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+}
+
+.notes-group__header h3 {
+  margin: 0;
+}
+
+.notes-group__header span {
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.notes-group__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.note-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 240px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 18px;
+  background: #f8fafc;
+}
+
+.note-item__title {
+  margin: 0 0 8px;
+  color: #312e81;
+}
+
+.note-item__date {
+  margin: 0 0 14px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.note-item__body {
+  margin: 0;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+mark {
+  border-radius: 5px;
+  padding: 0 3px;
+  background: #fde68a;
+}
+
+.note-item__action {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.note-action-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: white;
+  font-weight: 800;
+}
+
+.note-action-button--danger {
+  background: #dc2626;
+}
+
+.note-action-button--secondary {
+  background: #0f766e;
+}
+
+@media (max-width: 640px) {
+  .note-app {
+    width: min(100% - 20px, 1080px);
+    padding-top: 16px;
+  }
+
+  .note-app__header,
+  .note-input,
+  .note-search,
+  .notes-section {
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .notes-group__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
